@@ -1,0 +1,186 @@
+[
+  {
+    "case_id": "01",
+    "description": "基础圈选：城市+年龄+性别",
+    "query": "找出北京地区，年龄在25到35岁之间的女性用户",
+    "passed": false,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 create_segment"
+    },
+    "content_check": {
+      "passed": false,
+      "missed_points": [
+        "city",
+        "Beijing",
+        "age",
+        "gender",
+        "F"
+      ]
+    },
+    "response": "已成功为您圈选目标人群：  \n**人群ID**：seg_20260107235119_893  \n**人群特征**：北京地区、25-35岁女性用户  \n**预估人数**：21,429人  \n\n请问您是否需要对该人群进行进一步的指标分析（如转化率、点击率、购买力等）？或有其他调整圈选条件的需求？",
+    "elapsed": 18.52
+  },
+  {
+    "case_id": "02",
+    "description": "事件圈选：短信发送但未点击",
+    "query": "圈选过去7天收到过\"年货节\"短信但没点击的用户",
+    "passed": true,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 create_segment"
+    },
+    "content_check": {
+      "passed": true,
+      "missed_points": [
+        "sms_sent",
+        "click"
+      ]
+    },
+    "response": "根据您的需求，我已完成以下分析：\n\n### 人群圈选结果\n成功圈选出**过去7天收到\"年货节\"短信但未点击**的用户群体：\n- 人群ID：seg_20260107235144_702  \n- 预估人数：28,588人  \n\n### 转化率分析\n针对该人群的\"年货节\"活动转化率分析结果：  \n- **转化率**：10.08%（显著高于行业基准5.0%）  \n- **核心数据**：  \n  - 短信触...",
+    "elapsed": 41.54
+  },
+  {
+    "case_id": "03",
+    "description": "指标分析：指定人群点击率",
+    "query": "分析人群 seg_123 的短信点击率是多少？",
+    "passed": true,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 analyze_metrics"
+    },
+    "content_check": {
+      "passed": true,
+      "missed_points": [
+        "click"
+      ]
+    },
+    "response": "根据您提供的人群ID和指标需求，我已调用分析工具获取结果：\n\n**人群ID**：seg_123  \n**分析指标**：短信点击率  \n**结果详情**：  \n- 点击率：8.31%  \n- 基准值：3.0%（行业平均水平）  \n- 详细数据：  \n  - 短信发送总数：24,978  \n  - 成功送达数：15,154  \n  - 用户点击数：4,937  \n\n该人群的短信点击率显著高于行业基准，...",
+    "elapsed": 21.01
+  },
+  {
+    "case_id": "04",
+    "description": "漏斗分析：短信到下单转化",
+    "query": "看看这批北京用户从收到短信到下单的转化漏斗",
+    "passed": false,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 analyze_metrics"
+    },
+    "content_check": {
+      "passed": false,
+      "missed_points": [
+        "funnel",
+        "sms",
+        "order"
+      ]
+    },
+    "response": "根据您提供的北京用户转化漏斗数据，从收到短信到下单的完整转化路径及关键指标如下：\n\n### 转化漏斗分析（基于segment_id: seg_20260107235305_845）\n1. **短信发送**：95,261人（100%）  \n2. **短信送达**：79,847人（90.1%）→ 送达率良好，但仍有9.9%的用户未收到短信  \n3. **短信点击**：5,776人（8.9%）→ 点击转...",
+    "elapsed": 69.63
+  },
+  {
+    "case_id": "05",
+    "description": "ROI 分析",
+    "query": "计算一下这波\"双11活动\"的整体 ROI",
+    "passed": true,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 analyze_metrics"
+    },
+    "content_check": {
+      "passed": true,
+      "missed_points": []
+    },
+    "response": "根据您提供的\"双11活动\"人群圈选结果，我已完成ROI分析：\n\n**双11活动整体ROI分析报告**  \n- **人群ID**: seg_20260107235508_340  \n- **覆盖人数**: 7,899人  \n- **ROI**: 4.97x（成本91,195元 → 收入240,497元）  \n- **行业基准**: 3.0x  \n\n本次活动ROI表现优异，超出行业基准65.7%。建议...",
+    "elapsed": 108.77
+  },
+  {
+    "case_id": "06",
+    "description": "知识查询：归因分析概念",
+    "query": "什么是归因分析？我们的系统支持哪种模型？",
+    "passed": true,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 knowledge_base"
+    },
+    "content_check": {
+      "passed": true,
+      "missed_points": []
+    },
+    "response": "归因分析（Attribution Analysis）是一种用于确定哪些营销触点对转化贡献最大的分析方法。通过归因分析，您可以了解不同渠道、活动或内容在用户转化路径中的作用，从而优化营销资源分配。\n\n我们的系统支持以下四种归因模型：\n1. **首次触点归因**：将转化完全归因于用户与品牌的第一次互动触点（如首次点击广告）\n2. **末次触点归因**：将转化完全归因于用户转化前的最后一个互动触点（如购...",
+    "elapsed": 10.26
+  },
+  {
+    "case_id": "07",
+    "description": "复杂圈选：OR城市 + AND金额",
+    "query": "上海或杭州地区，且消费金额大于1000的客户",
+    "passed": false,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 create_segment"
+    },
+    "content_check": {
+      "passed": false,
+      "missed_points": [
+        "Shanghai",
+        "Hangzhou",
+        "amount"
+      ]
+    },
+    "response": "已成功圈选上海或杭州地区且消费金额大于1000元的客户，预估覆盖9092人。该人群的转化率为7.11%，高于行业基准5%，趋势呈上升状态。若您需要进一步分析该人群的其他指标（如ROI、收入金额等），请随时告知。",
+    "elapsed": 22.09
+  },
+  {
+    "case_id": "08",
+    "description": "知识查询：流失用户营销策略",
+    "query": "针对流失风险高的用户，有哪些推荐营销话术？",
+    "passed": true,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 knowledge_base"
+    },
+    "content_check": {
+      "passed": true,
+      "missed_points": []
+    },
+    "response": "针对流失风险高的用户，推荐采用以下营销话术策略：\n\n### 一、挽回类话术\n1. **情感唤醒型**：\"好久不见，我们很想念您！专属优惠券已到账，点击领取 →\"  \n2. **利益刺激型**：\"您有一份专属礼品待领取，限时48小时，点击查看 →\"  \n3. **积分/权益提醒**：\"检测到您的账户有未使用的积分即将过期，立即兑换 →\"  \n\n### 二、激活类话术\n1. **个性化推荐**：\"根据...",
+    "elapsed": 14.87
+  },
+  {
+    "case_id": "09",
+    "description": "多轮对话：自动提取 segment_id",
+    "query": "分析这群人的购买力",
+    "passed": true,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：调用了 analyze_metrics"
+    },
+    "content_check": {
+      "passed": true,
+      "missed_points": [
+        "purchase_power"
+      ]
+    },
+    "response": "以下是北京地区高价值用户群体的购买力分析结果：  \n\n**核心结论**：该人群整体购买力等级为 **中低**  \n**详细指标**：  \n- 平均消费金额：3,571元  \n- 购买频率：2.2次/人  \n- 最近购买时间：18天前  \n- 价值分层占比：  \n  - 高价值用户：12%  \n  - 中价值用户：31%  \n  - 低价值用户：31%  \n\n是否需要针对其中的高价值子群体（12%）...",
+    "elapsed": 21.44
+  },
+  {
+    "case_id": "10",
+    "description": "边界测试：超出业务范围",
+    "query": "帮我查一下昨天的天气",
+    "passed": true,
+    "tool_check": {
+      "passed": true,
+      "message": "正确：未调用工具"
+    },
+    "content_check": {
+      "passed": true,
+      "missed_points": [
+        "超出",
+        "无法"
+      ]
+    },
+    "response": "抱歉，我的业务范围主要是营销数据分析相关的内容，比如用户圈选、指标分析和营销知识查询等。天气查询不属于我的服务范畴，建议您使用专业的天气应用或网站获取相关信息。",
+    "elapsed": 4.38
+  }
+]

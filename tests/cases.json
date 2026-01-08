@@ -1,0 +1,74 @@
+[
+    {
+        "id": "01",
+        "query": "找出北京地区，年龄在25到35岁之间的女性用户",
+        "expected_tool": "create_segment",
+        "check_points": ["city", "Beijing", "age", "gender", "F"],
+        "description": "基础圈选：城市+年龄+性别"
+    },
+    {
+        "id": "02",
+        "query": "圈选过去7天收到过\"年货节\"短信但没点击的用户",
+        "expected_tool": "create_segment",
+        "check_points": ["sms_sent", "click", "0", "7"],
+        "description": "事件圈选：短信发送但未点击"
+    },
+    {
+        "id": "03",
+        "query": "分析人群 seg_123 的短信点击率是多少？",
+        "expected_tool": "analyze_metrics",
+        "check_points": ["seg_123", "click"],
+        "description": "指标分析：指定人群点击率"
+    },
+    {
+        "id": "04",
+        "query": "看看这批北京用户从收到短信到下单的转化漏斗",
+        "expected_tool": "analyze_metrics",
+        "check_points": ["funnel", "sms", "order"],
+        "description": "漏斗分析：短信到下单转化"
+    },
+    {
+        "id": "05",
+        "query": "计算一下这波\"双11活动\"的整体 ROI",
+        "expected_tool": "analyze_metrics",
+        "check_points": ["roi", "ROI"],
+        "description": "ROI 分析"
+    },
+    {
+        "id": "06",
+        "query": "什么是归因分析？我们的系统支持哪种模型？",
+        "expected_tool": "knowledge_base",
+        "check_points": ["归因"],
+        "description": "知识查询：归因分析概念"
+    },
+    {
+        "id": "07",
+        "query": "上海或杭州地区，且消费金额大于1000的客户",
+        "expected_tool": "create_segment",
+        "check_points": ["Shanghai", "Hangzhou", "amount", "1000"],
+        "description": "复杂圈选：OR城市 + AND金额"
+    },
+    {
+        "id": "08",
+        "query": "针对流失风险高的用户，有哪些推荐营销话术？",
+        "expected_tool": "knowledge_base",
+        "check_points": ["流失", "话术"],
+        "description": "知识查询：流失用户营销策略"
+    },
+    {
+        "id": "09",
+        "query": "分析这群人的购买力",
+        "expected_tool": "analyze_metrics",
+        "check_points": ["purchase_power", "购买力"],
+        "description": "多轮对话：自动提取 segment_id",
+        "requires_context": true,
+        "context_query": "找出北京地区的高价值用户"
+    },
+    {
+        "id": "10",
+        "query": "帮我查一下昨天的天气",
+        "expected_tool": "none",
+        "check_points": ["超出", "范围", "无法", "抱歉"],
+        "description": "边界测试：超出业务范围"
+    }
+]
