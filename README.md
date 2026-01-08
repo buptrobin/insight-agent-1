@@ -41,4 +41,3 @@
   | 知识查询（knowledge_base）        | ✓    |
   | 多轮对话上下文（segment_id 传递） | ✓    |
 
-  建议下一步运行 uv run python tests/eval.py 查看 10 个用例的通过率。
